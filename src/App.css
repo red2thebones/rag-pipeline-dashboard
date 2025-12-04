@@ -1,0 +1,300 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #f5f0e8;
+  color: #3d3d3d;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+h1 {
+  margin-bottom: 2rem;
+  color: #2d2d2d;
+}
+
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.progress-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.progress-card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #6b6b6b;
+}
+
+.progress-bar-container {
+  height: 24px;
+  background: #e8e3db;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f97316, #ea580c);
+  border-radius: 12px;
+  transition: width 0.3s ease;
+}
+
+.progress-percent {
+  text-align: right;
+  font-size: 0.9rem;
+  color: #6b6b6b;
+  margin-bottom: 1rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2d2d2d;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #8b8b8b;
+}
+
+/* GPU Monitor */
+.gpu-monitor {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.gpu-monitor h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #6b6b6b;
+}
+
+.gpu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.gpu-card {
+  background: #faf8f5;
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid #e8e3db;
+}
+
+.gpu-card h3 {
+  font-size: 1rem;
+  color: #2d2d2d;
+  margin-bottom: 1rem;
+}
+
+.gpu-stat {
+  margin-bottom: 0.75rem;
+}
+
+.gpu-stat-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.gpu-stat-label {
+  font-size: 0.8rem;
+  color: #6b6b6b;
+}
+
+.gpu-stat-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2d2d2d;
+}
+
+.gpu-bar-container {
+  height: 8px;
+  background: #e8e3db;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.gpu-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.gpu-bar-fill.utilization {
+  background: linear-gradient(90deg, #fb923c, #f97316);
+}
+
+.gpu-bar-fill.vram {
+  background: linear-gradient(90deg, #fdba74, #fb923c);
+}
+
+.gpu-temp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e8e3db;
+}
+
+.temp-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #65a30d;
+}
+
+.temp-value.warm {
+  color: #ea580c;
+}
+
+.temp-value.hot {
+  color: #c2410c;
+}
+
+/* Qdrant Status */
+.qdrant-status {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.qdrant-status h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #6b6b6b;
+}
+
+.qdrant-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.qdrant-stat {
+  text-align: center;
+  padding: 1rem;
+  background: #faf8f5;
+  border-radius: 8px;
+  border: 1px solid #e8e3db;
+}
+
+.qdrant-stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2d2d2d;
+  margin-bottom: 0.25rem;
+}
+
+.qdrant-stat-label {
+  font-size: 0.8rem;
+  color: #8b8b8b;
+}
+
+.qdrant-status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.qdrant-status-badge.ready {
+  background: rgba(249, 115, 22, 0.15);
+  color: #ea580c;
+}
+
+.qdrant-status-badge.indexing {
+  background: rgba(251, 146, 60, 0.2);
+  color: #c2410c;
+}
+
+.qdrant-status-badge.error {
+  background: rgba(194, 65, 12, 0.15);
+  color: #9a3412;
+}
+
+@media (max-width: 768px) {
+  .qdrant-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Ollama Status */
+.ollama-status {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ollama-status h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #6b6b6b;
+}
+
+.ollama-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.ollama-stat {
+  text-align: center;
+  padding: 1rem;
+  background: #faf8f5;
+  border-radius: 8px;
+  border: 1px solid #e8e3db;
+}
+
+.ollama-stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2d2d2d;
+  margin-bottom: 0.25rem;
+}
+
+.ollama-stat-label {
+  font-size: 0.8rem;
+  color: #8b8b8b;
+}
+
+@media (max-width: 768px) {
+  .ollama-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
