@@ -4,41 +4,356 @@
   padding: 0;
 }
 
+/* Dark blue gradient background with tech-themed CSS pattern overlay - HL */
 body {
   font-family: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-  background: #f5f0e8;
-  color: #3d3d3d;
+  background:
+    /* Circuit board grid pattern - HL */
+    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    /* Diagonal tech lines - HL */
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 100px,
+      rgba(56, 189, 248, 0.02) 100px,
+      rgba(56, 189, 248, 0.02) 101px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 100px,
+      rgba(14, 165, 233, 0.02) 100px,
+      rgba(14, 165, 233, 0.02) 101px
+    ),
+    /* Radial glow accents - HL */
+    radial-gradient(ellipse at 20% 20%, rgba(56, 189, 248, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 40% 70%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+    /* Base gradient - HL */
+    linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0c4a6e 100%);
+  background-size:
+    40px 40px,
+    40px 40px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-attachment: fixed;
+  color: #e2e8f0;
   min-height: 100vh;
   padding: 2rem;
 }
 
+/* Updated h1 color from #2d2d2d to light gray for dark background contrast - HL */
 h1 {
-  margin-bottom: 2rem;
-  color: #2d2d2d;
+  margin-bottom: 0;
+  color: #f1f5f9;
 }
 
-.dashboard {
+/* Main layout container with sidebar - centered on page - HL */
+.dashboard-layout {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
   max-width: 1200px;
   margin: 0 auto;
+  width: 100%;
 }
 
+/* Sidebar column container for quick guide and search stats - HL */
+.sidebar-column {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: sticky;
+  top: 2rem;
+  height: fit-content;
+}
+
+/* Sidebar container on right side - HL */
+.sidebar {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Sidebar title - HL */
+.sidebar-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Tips container - HL */
+.sidebar-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Individual tip item - HL */
+.sidebar-tip {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+/* Tip icon emoji - HL */
+.tip-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* Tip text - HL */
+.sidebar-tip p {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.sidebar-tip strong {
+  color: #e2e8f0;
+}
+
+/* Status legend section - HL */
+.sidebar-legend {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-legend h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-bottom: 0.75rem;
+}
+
+/* Legend item row - HL */
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Legend status dots matching main status dots - HL */
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-dot.online {
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
+}
+
+.legend-dot.offline {
+  background: #6b7280;
+}
+
+/* Responsive layout - stack sidebar column on smaller screens - HL */
+@media (max-width: 1100px) {
+  .dashboard-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dashboard {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .sidebar-column {
+    width: 100%;
+    max-width: 800px;
+    position: static;
+    order: -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .sidebar {
+    flex: 1 1 300px;
+  }
+
+  .search-stats {
+    flex: 1 1 300px;
+  }
+
+  .sidebar-tips {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-tip {
+    flex: 1 1 45%;
+    min-width: 200px;
+  }
+}
+
+/* Small screens - further adjustments - HL */
+@media (max-width: 600px) {
+  body {
+    padding: 1rem;
+  }
+
+  .sidebar-column {
+    flex-direction: column;
+  }
+
+  .sidebar,
+  .search-stats {
+    flex: 1 1 100%;
+  }
+}
+
+/* Dashboard header with logo, title, and live clock - HL */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo and title container - horizontal layout with vertical centering - HL */
+.header-brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Header logo icon - reduced to 75% of previous 64px size (48px) - HL */
+.header-logo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+/* Title text container - HL */
+.header-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dashboard subtitle text - HL */
+.header-subtitle {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 0.15rem;
+}
+
+/* Live clock container - positioned top right corner - HL */
+.header-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Clock time display - reduced size for compact layout - HL */
+.clock-time {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+/* Clock date display - HL */
+.clock-date {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 0.15rem;
+}
+
+/* Responsive header for smaller screens - HL */
+@media (max-width: 600px) {
+  .dashboard-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .header-brand {
+    flex-direction: column;
+  }
+
+  .header-clock {
+    align-items: center;
+  }
+}
+
+/* Main dashboard content area - flex grow to fill available space - HL */
+.dashboard {
+  flex: 1;
+  min-width: 0;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard > * {
+  width: 100%;
+}
+
+/* Semi-transparent glassmorphism effect with backdrop blur, replacing solid #ffffff background - HL */
 .progress-card {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  /* Smooth transition for hover lift and glow effect - HL */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Subtle lift and glow effect on card hover - HL */
+.progress-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Updated header color from #6b6b6b to slate gray for dark theme - HL */
 .progress-card h2 {
   font-size: 1.1rem;
   margin-bottom: 1rem;
-  color: #6b6b6b;
+  color: #94a3b8;
 }
 
+/* Semi-transparent bar background, replacing solid #e8e3db - HL */
 .progress-bar-container {
   height: 24px;
-  background: #e8e3db;
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 0.5rem;
@@ -51,10 +366,11 @@ h1 {
   transition: width 0.3s ease;
 }
 
+/* Updated text color from #6b6b6b to slate gray for dark theme - HL */
 .progress-percent {
   text-align: right;
   font-size: 0.9rem;
-  color: #6b6b6b;
+  color: #94a3b8;
   margin-bottom: 1rem;
 }
 
@@ -68,31 +384,45 @@ h1 {
   text-align: center;
 }
 
+/* Updated value color from #2d2d2d to light gray for dark theme - HL */
 .stat-value {
   display: block;
   font-size: 1.5rem;
   font-weight: 600;
-  color: #2d2d2d;
+  color: #f1f5f9;
 }
 
+/* Updated label color from #8b8b8b to muted slate for dark theme - HL */
 .stat-label {
   font-size: 0.8rem;
-  color: #8b8b8b;
+  color: #64748b;
 }
 
-/* GPU Monitor */
+/* GPU Monitor - Semi-transparent glassmorphism with backdrop blur, replacing solid #ffffff background - HL */
 .gpu-monitor {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  /* Smooth transition for hover lift and glow effect - HL */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Subtle lift and glow effect on card hover - HL */
+.gpu-monitor:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Updated header color from #6b6b6b to slate gray for dark theme - HL */
 .gpu-monitor h2 {
   font-size: 1.1rem;
   margin-bottom: 1rem;
-  color: #6b6b6b;
+  color: #94a3b8;
 }
 
 .gpu-grid {
@@ -101,17 +431,34 @@ h1 {
   gap: 1rem;
 }
 
+/* Semi-transparent nested card, replacing solid #faf8f5 background - HL */
 .gpu-card {
-  background: #faf8f5;
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 8px;
   padding: 1rem;
-  border: 1px solid #e8e3db;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* GPU card header with title and status dot - HL */
+.gpu-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Updated title color from #2d2d2d to light gray for dark theme - HL */
 .gpu-card h3 {
   font-size: 1rem;
-  color: #2d2d2d;
-  margin-bottom: 1rem;
+  color: #f1f5f9;
+  margin-bottom: 0;
+}
+
+/* Toggle label for data source indicator - HL */
+.toggle-label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 500;
 }
 
 .gpu-stat {
@@ -124,20 +471,23 @@ h1 {
   margin-bottom: 0.25rem;
 }
 
+/* Updated label color from #6b6b6b to muted slate for dark theme - HL */
 .gpu-stat-label {
   font-size: 0.8rem;
-  color: #6b6b6b;
+  color: #64748b;
 }
 
+/* Updated value color from #2d2d2d to light gray for dark theme - HL */
 .gpu-stat-value {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #2d2d2d;
+  color: #e2e8f0;
 }
 
+/* Semi-transparent bar background, replacing solid #e8e3db - HL */
 .gpu-bar-container {
   height: 8px;
-  background: #e8e3db;
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -156,13 +506,14 @@ h1 {
   background: linear-gradient(90deg, #fdba74, #fb923c);
 }
 
+/* Semi-transparent border, replacing solid #e8e3db - HL */
 .gpu-temp {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: 0.75rem;
   padding-top: 0.75rem;
-  border-top: 1px solid #e8e3db;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .temp-value {
@@ -179,19 +530,31 @@ h1 {
   color: #c2410c;
 }
 
-/* Qdrant Status */
+/* Qdrant Status - Semi-transparent glassmorphism with backdrop blur, replacing solid #ffffff background - HL */
 .qdrant-status {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  /* Smooth transition for hover lift and glow effect - HL */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Subtle lift and glow effect on card hover - HL */
+.qdrant-status:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Updated header color from #6b6b6b to slate gray for dark theme - HL */
 .qdrant-status h2 {
   font-size: 1.1rem;
   margin-bottom: 1rem;
-  color: #6b6b6b;
+  color: #94a3b8;
 }
 
 .qdrant-grid {
@@ -200,25 +563,28 @@ h1 {
   gap: 1rem;
 }
 
+/* Semi-transparent nested stat card, replacing solid #faf8f5 background - HL */
 .qdrant-stat {
   text-align: center;
   padding: 1rem;
-  background: #faf8f5;
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 8px;
-  border: 1px solid #e8e3db;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* Updated value color from #2d2d2d to light gray for dark theme - HL */
 .qdrant-stat-value {
   display: block;
   font-size: 1.5rem;
   font-weight: 600;
-  color: #2d2d2d;
+  color: #f1f5f9;
   margin-bottom: 0.25rem;
 }
 
+/* Updated label color from #8b8b8b to muted slate for dark theme - HL */
 .qdrant-stat-label {
   font-size: 0.8rem;
-  color: #8b8b8b;
+  color: #64748b;
 }
 
 .qdrant-status-badge {
@@ -251,19 +617,31 @@ h1 {
   }
 }
 
-/* Ollama Status */
+/* Ollama Status - Semi-transparent glassmorphism with backdrop blur, replacing solid #ffffff background - HL */
 .ollama-status {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  /* Smooth transition for hover lift and glow effect - HL */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Subtle lift and glow effect on card hover - HL */
+.ollama-status:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Updated header color from #6b6b6b to slate gray for dark theme - HL */
 .ollama-status h2 {
   font-size: 1.1rem;
   margin-bottom: 1rem;
-  color: #6b6b6b;
+  color: #94a3b8;
 }
 
 .ollama-grid {
@@ -272,29 +650,221 @@ h1 {
   gap: 1rem;
 }
 
+/* Semi-transparent nested stat card, replacing solid #faf8f5 background - HL */
 .ollama-stat {
   text-align: center;
   padding: 1rem;
-  background: #faf8f5;
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 8px;
-  border: 1px solid #e8e3db;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* Updated value color from #2d2d2d to light gray for dark theme - HL */
 .ollama-stat-value {
   display: block;
   font-size: 1.5rem;
   font-weight: 600;
-  color: #2d2d2d;
+  color: #f1f5f9;
   margin-bottom: 0.25rem;
 }
 
+/* Updated label color from #8b8b8b to muted slate for dark theme - HL */
 .ollama-stat-label {
   font-size: 0.8rem;
-  color: #8b8b8b;
+  color: #64748b;
 }
 
 @media (max-width: 768px) {
   .ollama-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+/* Search Stats - Simple text-based layout in sidebar column - HL */
+.search-stats {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Search stats header - HL */
+.search-stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Search stats title - HL */
+.search-stats h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: #f1f5f9;
+}
+
+/* Search stats list container - HL */
+.search-stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 0.8rem;
+}
+
+/* Individual stat row - key/value pair - HL */
+.search-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+
+/* Stat key styling (left side) - HL */
+.stat-key {
+  color: #64748b;
+}
+
+/* Stat value styling (right side) - HL */
+.stat-value {
+  color: #f1f5f9;
+  text-align: right;
+}
+
+/* Boolean true value styling - green - HL */
+.stat-value.true {
+  color: #22c55e;
+}
+
+/* Boolean false value styling - gray - HL */
+.stat-value.false {
+  color: #6b7280;
+}
+
+/* Status Header with Toggle */
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* Status title container with icon and heading - HL */
+.status-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Service icons from homarr-labs dashboard-icons CDN - HL */
+.service-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+/* Invert filter for Ollama icon (black SVG) to display white on dark theme - HL */
+.ollama-icon {
+  filter: invert(1) brightness(2);
+}
+
+/* Pulsing status dot to indicate service online/offline state - HL */
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Green pulsing dot for online services - HL */
+.status-dot.online {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+/* Red static dot for offline/error services - HL */
+.status-dot.offline {
+  background: #6b7280;
+  box-shadow: none;
+}
+
+/* Pulsing animation for online status dot - HL */
+@keyframes pulse-green {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(34, 197, 94, 0.9);
+    opacity: 0.8;
+  }
+}
+
+.status-header h2 {
+  margin-bottom: 0;
+}
+
+.data-source-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggle-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #e8e3db;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn.live {
+  background: rgba(34, 197, 94, 0.15);
+  color: #16a34a;
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.toggle-btn.mock {
+  background: rgba(107, 114, 128, 0.15);
+  color: #6b7280;
+  border-color: rgba(107, 114, 128, 0.3);
+}
+
+.toggle-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.error-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: help;
+}
+
+.loading-indicator {
+  font-size: 0.8rem;
+  color: #6b7280;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
 }
